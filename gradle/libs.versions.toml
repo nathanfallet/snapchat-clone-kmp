@@ -19,7 +19,7 @@ androidx-activity = "1.13.0"
 media3 = "1.11.1"
 # The latest Coil built on Compose Multiplatform 1.11 (3.6 needs 1.12, and compileSdk 37 on Android).
 coil = "3.5.0"
-visioncamera = "1.0.0"
+visioncamera = "1.0.1"
 
 [plugins]
 multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

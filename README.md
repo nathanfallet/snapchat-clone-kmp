@@ -12,12 +12,13 @@ It is not a product: there is no account, no server, no sharing. Photos and vide
 
 ## Screenshots
 
-| Camera | Live filter | Snap preview | Memories |
-| --- | --- | --- | --- |
-| <img src="docs/screenshots/ios-camera.png" width="200"> | <img src="docs/screenshots/ios-filter.png" width="200"> | <img src="docs/screenshots/ios-preview.png" width="200"> | <img src="docs/screenshots/ios-memories.png" width="200"> |
+| Camera                                                      | Live filter                                                 | Snap preview                                                | Memories                                                      |
+|-------------------------------------------------------------|-------------------------------------------------------------|-------------------------------------------------------------|---------------------------------------------------------------|
+| <img src="docs/screenshots/ios-camera.png" width="200">     | <img src="docs/screenshots/ios-filter.png" width="200">     | <img src="docs/screenshots/ios-preview.png" width="200">    | <img src="docs/screenshots/ios-memories.png" width="200">     |
 | <img src="docs/screenshots/android-camera.png" width="200"> | <img src="docs/screenshots/android-filter.png" width="200"> | <img src="docs/screenshots/android-viewer.png" width="200"> | <img src="docs/screenshots/android-memories.png" width="200"> |
 
-Top row: iPhone 11 (front camera). Bottom row: Pixel 7a (the filter and viewer shots were taken in a dark room, with the flash on). People, screens and locations are blurred or hidden. The iPhone shots use the front camera orientation fix of [kmp-vision-camera#1](https://github.com/nathanfallet/kmp-vision-camera/pull/1), coming in the next release of the library.
+Top row: iPhone 11 (front camera). Bottom row: Pixel 7a (the filter and viewer shots were taken in a dark room, with the
+flash on). People, screens and locations are blurred or hidden.
 
 ## Features
 
@@ -42,20 +43,20 @@ them, play videos, see when and where they were taken, and delete them.
 
 ## KMP Vision Camera APIs used
 
-| Feature | KMP Vision Camera API |
-|---|---|
-| Camera preview with live filters | `SkiaCamera` (skia-compose), drawing each `Frame` with a Skia `RuntimeEffect` (SkSL) |
-| Photos | `rememberPhotoOutput`, `CameraPhotoOutput.capturePhoto`, `Photo.saveToTemporaryFile` |
+| Feature                             | KMP Vision Camera API                                                                                  |
+|-------------------------------------|--------------------------------------------------------------------------------------------------------|
+| Camera preview with live filters    | `SkiaCamera` (skia-compose), drawing each `Frame` with a Skia `RuntimeEffect` (SkSL)                   |
+| Photos                              | `rememberPhotoOutput`, `CameraPhotoOutput.capturePhoto`, `Photo.saveToTemporaryFile`                   |
 | Videos (hold the shutter, 60 s max) | `rememberVideoOutput`, `CameraVideoOutput.createRecorder`, `RecorderSettings(maxDuration)`, `Recorder` |
-| Pinch and slide-to-zoom | `CameraController.setZoom`, `minZoom`, `maxZoom` |
-| Tap to focus | `SkiaCameraRef.focusTo` |
-| Flip camera | `rememberCameraDevice(TargetCameraPosition.FRONT / BACK)` |
-| Flash | `CapturePhotoSettings(flashMode)`, `CameraDevice.hasFlash` |
-| Night mode | `CameraControllerConfiguration(enableLowLightBoost)`, `CameraDevice.supportsLowLightBoost` |
-| QR code scan (long press) | `rememberBarcodeScanner` (barcode-compose) and `BarcodeScanner.scanCodes` on the `SkiaCamera` frames |
-| Location of the snaps | `rememberLocation` (location-compose), `CapturePhotoSettings(location)`, `RecorderSettings(location)` |
-| Video thumbnails | `SkiaCameraRef.takeSnapshot` |
-| Permissions | `rememberCameraPermission`, `rememberMicrophonePermission`, `LocationState.requestPermission` |
+| Pinch and slide-to-zoom             | `CameraController.setZoom`, `minZoom`, `maxZoom`                                                       |
+| Tap to focus                        | `SkiaCameraRef.focusTo`                                                                                |
+| Flip camera                         | `rememberCameraDevice(TargetCameraPosition.FRONT / BACK)`                                              |
+| Flash                               | `CapturePhotoSettings(flashMode)`, `CameraDevice.hasFlash`                                             |
+| Night mode                          | `CameraControllerConfiguration(enableLowLightBoost)`, `CameraDevice.supportsLowLightBoost`             |
+| QR code scan (long press)           | `rememberBarcodeScanner` (barcode-compose) and `BarcodeScanner.scanCodes` on the `SkiaCamera` frames   |
+| Location of the snaps               | `rememberLocation` (location-compose), `CapturePhotoSettings(location)`, `RecorderSettings(location)`  |
+| Video thumbnails                    | `SkiaCameraRef.takeSnapshot`                                                                           |
+| Permissions                         | `rememberCameraPermission`, `rememberMicrophonePermission`, `LocationState.requestPermission`          |
 
 ## Known limits
 
